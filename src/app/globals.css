@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
+/* Brand theme variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-gold: #D4AF37;
+  --color-charcoal: #1E1E1E;
+  --color-cream: #FAF3E0;
+  --color-cocoa: #8B4513;
+  --color-tomato: #E63946;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base styles */
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+/* Font utility classes */
+.font-heading {
+  font-family: var(--font-heading), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+.font-body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+}
+.font-signature {
+  font-family: var(--font-signature), "Great Vibes", cursive;
+}
+
+/* Reusable containers */
+.container-padded {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .container-padded {
+    padding-left: 1.5rem; /* sm:px-6 */
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-padded {
+    padding-left: 2rem; /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+/* Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem; /* py-3 px-6 */
+  font-weight: 500; /* font-medium */
+  transition-property: all;
+  transition-duration: 300ms; /* duration-300 */
+  transition-timing-function: ease-out; /* ease-out */
+}
+.btn-primary {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+.btn-accent {
+  background-color: var(--color-tomato);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.btn-accent:hover {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+/* Section spacing */
+.section {
+  padding-top: 4rem; /* py-16 */
+  padding-bottom: 4rem;
+}
+@media (min-width: 640px) {
+  .section {
+    padding-top: 5rem; /* sm:py-20 */
+    padding-bottom: 5rem;
+  }
+}
+
+/* Heading color */
+.heading {
+  color: var(--color-cocoa);
+  font-family: var(--font-heading), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Subtle texture (using radial gradient as a placeholder) */
+.texture-bg {
+  background-image: radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(139, 69, 19, 0.06), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(230, 57, 70, 0.05), transparent 45%);
+}
+
+/* Marquee utilities */
+.marquee-wrap { overflow: hidden; }
+.marquee { overflow: hidden; width: 100%; }
+.marquee-content { display: inline-flex; align-items: center; gap: 1rem; white-space: nowrap; }
+.marquee-text { font-weight: 700; }
+.marquee-image { display: inline-block; }
+
+/* Marquee gradient mask */
+.marquee-mask {
+  position: relative;
+  overflow: hidden;
+}
+.marquee-mask::before,
+.marquee-mask::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  pointer-events: none;
+  z-index: 1;
+}
+.marquee-mask::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(250, 243, 224, 1), rgba(250, 243, 224, 0)); /* cream to transparent */
+}
+.marquee-mask::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(250, 243, 224, 1), rgba(250, 243, 224, 0));
+}
+
+/* Two-line clamp for captions */
+.caption-2line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

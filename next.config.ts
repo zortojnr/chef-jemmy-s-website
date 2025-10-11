@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  turbopack: {
+    // Ensure the workspace root is the project folder to avoid lockfile confusion
+    root: "./",
+  },
 };
 
 export default nextConfig;

@@ -1,0 +1,62 @@
+// Prisma schema for Chef Jemmy using PostgreSQL
+// Run: npx prisma generate
+// Then set DATABASE_URL in .env.local to a valid Postgres connection string
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  category    ProductCategory
+  price       Decimal  @db.Decimal(10,2)
+  currency    String   @default("NGN")
+  images      String[]
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+enum ProductCategory {
+  Spices
+  Sauces
+  Cookware
+  Merchandise
+}
+
+model Recipe {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String?
+  ingredients String[]
+  steps       String[]
+  tags        String[]
+  createdAt   DateTime @default(now())
+}
+
+model Class {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  price       Decimal  @db.Decimal(10,2)
+  duration    String?
+  level       String?
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model BlogPost {
+  id        Int      @id @default(autoincrement())
+  title     String
+  slug      String   @unique
+  content   String?
+  tags      String[]
+  createdAt DateTime @default(now())
+}
