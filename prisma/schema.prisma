@@ -60,3 +60,10 @@ model BlogPost {
   tags      String[]
   createdAt DateTime @default(now())
 }
+
+model Waitlist {
+  id        Int      @id @default(autoincrement())
+  email     String
+  interest  String   @default("classes")
+  createdAt DateTime @default(now())
+}

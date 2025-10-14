@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+export const runtime = 'nodejs';
 import mailchimp from "@mailchimp/mailchimp_marketing";
 import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
+import { prisma } from "../../../lib/prisma";
 
 type Payload = { email: string; interest?: string };
 
@@ -20,8 +22,20 @@ export async function POST(req: Request) {
   const server = process.env.MAILCHIMP_SERVER_PREFIX; // e.g. "us21"
   const listId = process.env.MAILCHIMP_LIST_ID;
 
-  // Try Mailchimp first if configured
   let stored = false;
+  // Prefer Prisma DB storage if configured
+  if (process.env.DATABASE_URL) {
+    try {
+      await prisma.waitlist.create({
+        data: { email, interest: interest || "classes" },
+      });
+      stored = true;
+    } catch (err) {
+      // DB not reachable or table missing; continue to other options
+    }
+  }
+
+  // Optionally subscribe to Mailchimp (does not affect success)
   if (apiKey && server && listId) {
     try {
       mailchimp.setConfig({ apiKey, server });
@@ -30,31 +44,31 @@ export async function POST(req: Request) {
         status: "subscribed",
         tags: ["waitlist", interest || "classes"],
       });
-      stored = true;
     } catch (err: any) {
-      const message = err?.response?.text || err?.message || "Subscription failed";
-      // Fall through to local storage on failure
+      // Ignore Mailchimp errors for overall success
     }
   }
 
-  // Fallback: store locally to data/waitlist.json
-  try {
-    const dataDir = path.join(process.cwd(), "chef-jemmy", "data");
-    const filePath = path.join(dataDir, "waitlist.json");
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true });
+  // Dev-only fallback: store locally to data/waitlist.json
+  if (!stored && process.env.NODE_ENV !== "production") {
+    try {
+      const dataDir = path.join(process.cwd(), "chef-jemmy", "data");
+      const filePath = path.join(dataDir, "waitlist.json");
+      if (!fs.existsSync(dataDir)) {
+        fs.mkdirSync(dataDir, { recursive: true });
+      }
+      const entry = { email, interest: interest || "classes", createdAt: new Date().toISOString() };
+      let existing: any[] = [];
+      if (fs.existsSync(filePath)) {
+        const text = fs.readFileSync(filePath, "utf8");
+        existing = JSON.parse(text || "[]");
+      }
+      existing.push(entry);
+      fs.writeFileSync(filePath, JSON.stringify(existing, null, 2));
+      stored = true;
+    } catch {
+      // ignore local storage failure; we'll still attempt to notify
     }
-    const entry = { email, interest: interest || "classes", createdAt: new Date().toISOString() };
-    let existing: any[] = [];
-    if (fs.existsSync(filePath)) {
-      const text = fs.readFileSync(filePath, "utf8");
-      existing = JSON.parse(text || "[]");
-    }
-    existing.push(entry);
-    fs.writeFileSync(filePath, JSON.stringify(existing, null, 2));
-    stored = true;
-  } catch {
-    // ignore local storage failure; we'll still attempt to notify
   }
 
   // Attempt to notify owner via email
