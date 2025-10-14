@@ -10,12 +10,13 @@
   },
   "dependencies": {
     "@mailchimp/mailchimp_marketing": "^3.0.80",
+    "@prisma/client": "^5.22.0",
     "@stripe/stripe-js": "^8.0.0",
-    "@prisma/client": "^5.19.0",
     "axios": "^1.12.2",
     "framer-motion": "^12.23.22",
     "next": "15.5.4",
     "next-seo": "^6.8.0",
+    "nodemailer": "^7.0.9",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-player": "^3.3.3",
@@ -29,8 +30,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
+    "prisma": "^5.22.0",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "prisma": "^5.19.0"
+    "typescript": "^5"
   }
 }

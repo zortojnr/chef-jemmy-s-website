@@ -3,8 +3,22 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function HomePage() {
+  // Hero slideshow images (ensure these exist in /public/images)
+  const heroImages = [
+    "/images/7.jpg",
+    "/images/1.jpg",
+  ];
+
+  const [heroIndex, setHeroIndex] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
   const marqueeImages = [
     "/images/13.png", // Crispy Churros
     "/images/8.jpg",  // Tanghulu Candied Fruit Skewers
@@ -60,7 +74,7 @@ export default function HomePage() {
               className="flex gap-4"
             >
               <Link href="/shop" className="btn btn-primary">Explore Shop</Link>
-              <Link href="/classes" className="btn btn-accent">Join Classes</Link>
+              <Link href="/classes" className="btn btn-accent">Watch Classes</Link>
             </motion.div>
           </div>
           <motion.div
@@ -69,7 +83,23 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             className="relative w-full h-[360px] md:h-[480px] rounded-xl overflow-hidden shadow-xl"
           >
-            <Image src="/images/1.jpg" alt="Chef Jemmy" fill className="object-cover" />
+            {heroImages.map((src, i) => (
+              <motion.div
+                key={src}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: i === heroIndex ? 1 : 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <Image
+                  src={src}
+                  alt="Chef Jemmy"
+                  fill
+                  priority={i === 0}
+                  className="object-cover"
+                />
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
@@ -177,7 +207,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-6">
-            <a href="https://www.youtube.com/@ChefJemmy" target="_blank" rel="noreferrer" className="btn btn-accent">To watch more shorts</a>
+            <a href="https://www.youtube.com/@ChefJemmy" target="_blank" rel="noreferrer" className="btn btn-accent animate-jump">Click Me</a>
           </div>
         </div>
       </section>

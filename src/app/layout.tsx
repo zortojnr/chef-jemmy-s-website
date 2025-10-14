@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Lato, Great_Vibes } from "next/font/google";
+import { Playfair_Display, Lato, Sacramento } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,7 +15,7 @@ const lato = Lato({
   variable: "--font-body",
 });
 
-const greatVibes = Great_Vibes({
+const sacramento = Sacramento({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-signature",
@@ -23,7 +23,7 @@ const greatVibes = Great_Vibes({
 
 export const metadata: Metadata = {
   title: "Chef Jemmy - Global Taste, Rooted in Africa",
-  description: "Discover the culinary excellence of Chef Jemmy from Jos, Nigeria. Explore authentic African flavors, cooking classes, recipes, and premium products.",
+  description: "Discover the culinary excellence of Chef Jemmy Global Ventures from Jos, Nigeria. Explore authentic African flavors, cooking classes, recipes, and premium products.",
 };
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={`${playfairDisplay.variable} ${lato.variable} ${greatVibes.variable} font-body antialiased`}>
+      <body className={`${playfairDisplay.variable} ${lato.variable} ${sacramento.variable} font-body antialiased`}>
         <Navbar />
         <main>{children}</main>
         <Footer />
