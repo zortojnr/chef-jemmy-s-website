@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-     "dev": "next dev --turbopack",
-  "build": "prisma generate && next build --turbopack --no-lint",
-  "start": "next start",
-  "lint": "eslint ."
+    "dev": "next dev --turbopack",
+    "build": "prisma generate && next build --turbopack --no-lint",
+    "start": "next start",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@mailchimp/mailchimp_marketing": "^3.0.80",
@@ -14,7 +14,7 @@
     "@stripe/stripe-js": "^8.0.0",
     "axios": "^1.12.2",
     "framer-motion": "^12.23.22",
-    "next": "15.5.4",
+    "next": "15.5.9",
     "next-seo": "^6.8.0",
     "nodemailer": "^7.0.9",
     "react": "19.1.0",
